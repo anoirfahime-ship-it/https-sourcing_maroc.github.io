@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique | SOURCING MAROC</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --primary-dark: #0f172a; --accent-gold: #b45309; --bg-light: #f8fafc; --text-main: #334155; --text-dark: #0f172a; --white: #ffffff; --border-color: #e2e8f0; --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); --transition: all 0.3s ease; }
+        body { background-color: var(--bg-light); color: var(--text-main); }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+        /* --- NAVBAR --- */
+        .announcement-bar { background-color: var(--primary-dark); color: var(--white); text-align: center; padding: 8px 0; font-size: 13px; font-weight: 500; }
+        navbar { background-color: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; display: block; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-dark); text-decoration: none; }
+        .logo span { color: var(--accent-gold); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold); }
+
+        /* --- EN-TÊTE BOUTIQUE --- */
+        .shop-header { background-color: var(--white); padding: 40px 0; text-align: center; border-bottom: 1px solid var(--border-color); margin-bottom: 40px; }
+        .shop-header h1 { font-size: 36px; color: var(--text-dark); margin-bottom: 10px; }
+        .shop-header p { color: #64748b; font-size: 16px; }
+
+        /* --- LAYOUT BOUTIQUE --- */
+        .shop-layout { display: flex; gap: 40px; margin-bottom: 80px; align-items: flex-start; }
+
+        /* --- SIDEBAR FILTRES --- */
+        .sidebar { width: 250px; flex-shrink: 0; background: var(--white); padding: 25px; border-radius: 8px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .filter-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 15px; text-transform: uppercase; border-bottom: 2px solid var(--bg-light); padding-bottom: 5px; }
+        .filter-list { list-style: none; margin-bottom: 30px; }
+        .filter-list li { margin-bottom: 10px; }
+        .filter-list label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; color: #475569; }
+        .filter-list input[type="checkbox"] { accent-color: var(--accent-gold); width: 16px; height: 16px; }
+
+        /* --- GRILLE PRODUITS --- */
+        .shop-main { flex-grow: 1; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; }
+        
+        .product-card { background-color: var(--white); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border-color); display: flex; flex-direction: column; transition: var(--transition); }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.1); }
+        
+        .product-img-wrapper { height: 250px; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .product-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-category { font-size: 12px; text-transform: uppercase; color: #64748b; font-weight: 600; margin-bottom: 5px; }
+        .product-title { font-size: 15px; color: var(--text-dark); margin-bottom: 10px; font-weight: 700; line-height: 1.3; }
+        .product-price-row { margin-bottom: 15px; margin-top: auto; }
+        .price { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+        
+        .btn-whatsapp-order { display: block; background-color: #25d366; color: var(--white); text-decoration: none; padding: 10px; border-radius: 6px; font-weight: 600; font-size: 14px; text-align: center; }
+        .btn-whatsapp-order:hover { background-color: #128c7e; }
+
+        /* Message quand aucun produit n'est trouvé */
+        #no-results { display: none; text-align: center; padding: 40px; color: #64748b; font-size: 18px; width: 100%; grid-column: 1 / -1; }
+
+        @media (max-width: 900px) {
+            .shop-layout { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        🚀 LIVRAISON GRATUITE À VÉLO SUR FÈS | PAIEMENT À LA LIVRAISON
+    </div>
+
+    <navbar>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SOURCING<span>MAROC</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html" class="active">Boutique</a></li>
+                <li><a href="about.html">À Propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </navbar>
+
+    <header class="shop-header">
+        <div class="container">
+            <h1>Toute la Collection</h1>
+            <p>Découvrez nos accessoires premium sélectionnés pour votre été à Fès.</p>
+        </div>
+    </header>
+
+    <main class="container shop-layout">
+        <aside class="sidebar">
+            <h3 class="filter-title">Catégories</h3>
+            <!-- J'ai ajouté des 'value' aux cases pour que le JavaScript puisse les lire -->
+            <ul class="filter-list" id="category-filters">
+                <li><label><input type="checkbox" value="all" checked> Toutes les catégories</label></li>
+                <li><label><input type="checkbox" value="casquettes"> Casquettes Premium</label></li>
+                <li><label><input type="checkbox" value="lunettes"> Lunettes de Soleil</label></li>
+                <li><label><input type="checkbox" value="audio"> Audio & Tech</label></li>
+            </ul>
+
+            <h3 class="filter-title">Prix</h3>
+            <ul class="filter-list" id="price-filters">
+                <li><label><input type="checkbox" value="under100"> Moins de 100 DH</label></li>
+                <li><label><input type="checkbox" value="100to150"> 100 DH - 150 DH</label></li>
+                <li><label><input type="checkbox" value="over150"> Plus de 150 DH</label></li>
+            </ul>
+        </aside>
+
+        <section class="shop-main">
+            <div class="products-grid" id="products-container">
+                
+                <!-- Produit 1 : J'ai ajouté data-category et data-price -->
+                <div class="product-card" data-category="casquettes" data-price="120">
+                    <a href="product.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1534215754734-18e55d13ce35?auto=format&fit=crop&w=400&q=80" alt="Casquette">
+                        </div>
+                    </a>
+                    
+                    <div class="product-info">
+                        <div class="product-category">Casquettes</div>
+                        <a href="product.html" style="text-decoration: none; color: inherit;">
+                            <h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Casquette Retro New York</h3>
+                        </a>
+                        
+                        <div class="product-price-row">
+                            <span class="price">120 DH</span>
+                        </div>
+                        <a href="https://wa.me/212720303428?text=Je commande la Casquette Retro NY" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Produit 2 -->
+                    <div class="product-card" data-category="lunettes" data-price="150">
+                        <a href="lunettes.html" style="text-decoration: none; color: inherit; display: block;">
+                            <div class="product-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=400&q=80" alt="Lunettes">
+                            </div>
+                        </a>
+                        
+                        <div class="product-info">
+                            <div class="product-category">Lunettes</div>
+                            <a href="lunettes.html" style="text-decoration: none; color: inherit;">
+                                <h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Lunettes de Soleil Aviator</h3>
+                            </a>
+                            
+                            <div class="product-price-row">
+                                <span class="price">150 DH</span>
+                            </div>
+                            <a href="https://wa.me/212720303428?text=Je commande les Lunettes Aviator" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                        </div>
+                    </div>
+
+                <!-- Produit 3 -->
+                <!-- Produit 3 -->
+                <div class="product-card" data-category="audio" data-price="199">
+                    <!-- Lien sur l'image -->
+                    <a href="ecouteurs.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&w=400&q=80" alt="AirPods">
+                        </div>
+                    </a>
+                    
+                    <div class="product-info">
+                        <div class="product-category">Audio</div>
+                        <!-- Lien sur le titre -->
+                        <a href="ecouteurs.html" style="text-decoration: none; color: inherit;">
+                            <h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Écouteurs Sans Fil Pro</h3>
+                        </a>
+                        
+                        <div class="product-price-row">
+                            <span class="price">199 DH</span>
+                        </div>
+                        <a href="https://wa.me/212720303428?text=Je commande les Ecouteurs Sans Fil" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Produit 4 (Exemple à moins de 100 DH) -->
+                <div class="product-card" data-category="casquettes" data-price="90">
+                    <!-- Lien sur l'image -->
+                    <a href="product1.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=400&q=80" alt="Casquette Classic">
+                        </div>
+                    </a>
+                    
+                    <div class="product-info">
+                        <div class="product-category">Casquettes</div>
+                        <!-- Lien sur le titre -->
+                        <a href="product1.html" style="text-decoration: none; color: inherit;">
+                            <h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Casquette Classic Beige</h3>
+                        </a>
+                        
+                        <div class="product-price-row">
+                            <span class="price">90 DH</span>
+                        </div>
+                        <a href="https://wa.me/212720303428?text=Je commande la Casquette Beige" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                    </div>
+                </div>
+
+                <div id="no-results">Aucun produit ne correspond à vos filtres. 😕</div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- LE SCRIPT JAVASCRIPT POUR FAIRE FONCTIONNER LES FILTRES -->
+    <script>
+        function filtrerProduits() {
+            // Récupérer les catégories cochées
+            const casesCategories = document.querySelectorAll('#category-filters input:checked');
+            let categoriesChoisies = Array.from(casesCategories).map(caseCochee => caseCochee.value);
+
+            // Si "Toutes les catégories" est coché ou si rien n'est coché
+            const toutAfficherCat = categoriesChoisies.includes('all') || categoriesChoisies.length === 0;
+
+            // Récupérer les prix cochés
+            const casesPrix = document.querySelectorAll('#price-filters input:checked');
+            let prixChoisis = Array.from(casesPrix).map(caseCochee => caseCochee.value);
+
+            // Parcourir tous les produits
+            const produits = document.querySelectorAll('.product-card');
+            let produitsVisibles = 0;
+
+            produits.forEach(produit => {
+                const catProduit = produit.getAttribute('data-category');
+                const prixProduit = parseInt(produit.getAttribute('data-price'));
+
+                let correspondCategorie = toutAfficherCat ? true : categoriesChoisies.includes(catProduit);
+                let correspondPrix = false;
+                
+                if (prixChoisis.length === 0) {
+                    correspondPrix = true;
+                } else {
+                    if (prixChoisis.includes('under100') && prixProduit < 100) correspondPrix = true;
+                    if (prixChoisis.includes('100to150') && prixProduit >= 100 && prixProduit <= 150) correspondPrix = true;
+                    if (prixChoisis.includes('over150') && prixProduit > 150) correspondPrix = true;
+                }
+
+                if (correspondCategorie && correspondPrix) {
+                    produit.style.display = "flex";
+                    produitsVisibles++;
+                } else {
+                    produit.style.display = "none";
+                }
+            });
+
+            if (produitsVisibles === 0) {
+                document.getElementById('no-results').style.display = "block";
+            } else {
+                document.getElementById('no-results').style.display = "none";
+            }
+        }
+
+        // --- NOUVEAUTÉ : Lecture automatique de l'URL au chargement de la page ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Analyser l'URL pour voir s'il y a un paramètre "?cat=..."
+            const parametresUrl = new URLSearchParams(window.location.search);
+            const categorieDemandee = parametresUrl.get('cat');
+
+            if (categorieDemandee) {
+                // 1. On décoche la case "Toutes les catégories"
+                document.querySelector('input[value="all"]').checked = false;
+                
+                // 2. Ajustement technique (si le lien dit tech mais la case dit audio)
+                let valeurRecherchee = categorieDemandee;
+                if (valeurRecherchee === 'tech') valeurRecherchee = 'audio';
+
+                // 3. On trouve la case qui correspond au mot dans l'URL et on la coche
+                const caseACocher = document.querySelector(`input[value="${valeurRecherchee}"]`);
+                if (caseACocher) {
+                    caseACocher.checked = true;
+                }
+            }
+
+            // On lance le filtre une première fois pour afficher les bons produits
+            filtrerProduits();
+        });
+
+        // Relancer le filtre chaque fois que le client clique sur une case manuellement
+        document.querySelectorAll('.filter-list input').forEach(input => {
+            input.addEventListener('change', () => {
+                // Petite astuce : décocher "Toutes les catégories" si on coche autre chose
+                if (input.value !== 'all' && input.checked) {
+                    document.querySelector('input[value="all"]').checked = false;
+                }
+                // Si on recoche "Toutes les catégories", décocher les autres
+                if (input.value === 'all' && input.checked) {
+                    document.querySelectorAll('#category-filters input:not([value="all"])').forEach(cb => cb.checked = false);
+                }
+                
+                filtrerProduits();
+            });
+        });
+    </script>
+    </script>
+
+</body>
+</html>

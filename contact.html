@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Support | SOURCING MAROC</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --primary-dark: #0f172a; --accent-gold: #b45309; --bg-light: #f8fafc; --text-main: #334155; --text-dark: #0f172a; --white: #ffffff; --border-color: #e2e8f0; --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); --transition: all 0.3s ease; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+        /* --- NAVBAR --- */
+        .announcement-bar { background-color: var(--primary-dark); color: var(--white); text-align: center; padding: 8px 0; font-size: 13px; font-weight: 500; }
+        navbar { background-color: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; display: block; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-dark); text-decoration: none; }
+        .logo span { color: var(--accent-gold); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold); }
+
+        /* --- HEADER CONTACT --- */
+        .contact-header { background-color: var(--white); padding: 50px 0; text-align: center; border-bottom: 1px solid var(--border-color); margin-bottom: 50px; }
+        .contact-header h1 { font-size: 36px; color: var(--text-dark); margin-bottom: 10px; }
+        .contact-header p { color: #64748b; font-size: 16px; max-width: 500px; margin: 0 auto; }
+
+        /* --- LAYOUT CONTACT --- */
+        .contact-layout { display: flex; gap: 50px; margin-bottom: 80px; }
+        .contact-info { flex: 1; background: var(--white); padding: 40px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .contact-info h3 { font-size: 24px; color: var(--text-dark); margin-bottom: 25px; }
+        .info-block { display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start; }
+        .info-icon { font-size: 24px; }
+        .info-text h4 { font-size: 16px; color: var(--text-dark); margin-bottom: 5px; }
+        .info-text p { font-size: 15px; color: #64748b; }
+        .info-text a { color: var(--accent-gold); text-decoration: none; font-weight: 600; }
+        .social-card { margin-top: 30px; padding-top: 25px; border-top: 1px solid var(--border-color); }
+        .btn-instagram { display: inline-block; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: var(--white); padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; }
+
+        /* --- FORMULAIRE --- */
+        .contact-form-container { flex: 1.5; background: var(--white); padding: 40px; border-radius: 12px; box-shadow: var(--shadow); }
+        .contact-form-container h3 { font-size: 24px; color: var(--text-dark); margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 15px; outline: none; background-color: var(--bg-light); }
+        .form-control:focus { border-color: var(--accent-gold); background-color: var(--white); }
+        textarea.form-control { resize: vertical; min-height: 150px; }
+        .btn-submit { background-color: var(--primary-dark); color: var(--white); border: none; padding: 14px 30px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px; transition: var(--transition); }
+        .btn-submit:hover { background-color: var(--accent-gold); }
+
+        @media (max-width: 900px) { .contact-layout { flex-direction: column; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        🚀 LIVRAISON GRATUITE À VÉLO SUR FÈS | PAIEMENT À LA LIVRAISON
+    </div>
+
+    <navbar>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SOURCING<span>MAROC</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Boutique</a></li>
+                <li><a href="about.html">À Propos</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </navbar>
+
+    <header class="contact-header">
+        <div class="container">
+            <h1>Contactez-nous</h1>
+            <p>Une question sur un produit ? Un besoin d'assistance pour votre livraison ? Notre équipe est là pour vous aider.</p>
+        </div>
+    </header>
+
+    <main class="container contact-layout">
+        
+        <!-- Colonne 1 : Coordonnées -->
+        <div class="contact-info">
+            <h3>Nos Coordonnées</h3>
+            <div class="info-block">
+                <div class="info-icon">📍</div>
+                <div class="info-text">
+                    <h4>Localisation</h4>
+                    <p>Fès, Maroc<br>Livraison à vélo dans toute la ville</p>
+                </div>
+            </div>
+            <div class="info-block">
+                <div class="info-icon">💬</div>
+                <div class="info-text">
+                    <h4>WhatsApp / Téléphone</h4>
+                    <p>+212 7 20 30 34 28<br><a href="https://wa.me/212720303428" target="_blank">Discuter directement sur WhatsApp</a></p>
+                </div>
+            </div>
+            <div class="info-block">
+                <div class="info-icon">🕒</div>
+                <div class="info-text">
+                    <h4>Horaires de livraison</h4>
+                    <p>Lundi - Samedi : 08h00 - 20h00<br>Dimanche : Sur demande</p>
+                </div>
+            </div>
+            <div class="social-card">
+                <h4 style="margin-bottom: 10px; color: var(--text-dark);">Rejoignez notre communauté</h4>
+                <a href="https://instagram.com/sourcing_maroc" class="btn-instagram" target="_blank">@sourcing_maroc sur Instagram</a>
+            </div>
+        </div>
+
+        <!-- Colonne 2 : Formulaire corrigé -->
+        <div class="contact-form-container">
+            <h3>Envoyez-nous un message</h3>
+            
+            <!-- Ajout de onsubmit pour bloquer l'erreur 405 et lancer la fonction -->
+            <form onsubmit="envoyerSurWhatsApp(event)">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" class="form-control" placeholder="Votre nom..." required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Numéro de téléphone</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="06 XX XX XX XX" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Sujet de votre demande</label>
+                    <select id="subject" class="form-control" required>
+                        <option value="">Sélectionnez un sujet...</option>
+                        <option value="Question sur la livraison">Question sur la livraison</option>
+                        <option value="Information sur un produit">Information sur un produit</option>
+                        <option value="Retour ou échange">Retour ou échange</option>
+                        <option value="Autre demande">Autre demande</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Votre message</label>
+                    <textarea id="message" class="form-control" placeholder="Comment pouvons-nous vous aider ?" required></textarea>
+                </div>
+
+                <!-- Le bouton de validation -->
+                <button type="submit" class="btn-submit">Envoyer le message</button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Le script qui fait fonctionner WhatsApp -->
+    <script>
+        function envoyerSurWhatsApp(event) {
+            // 1. Bloquer le rechargement de la page (évite l'erreur HTTP 405)
+            event.preventDefault();
+
+            // 2. Récupérer les textes
+            var nom = document.getElementById("name").value;
+            var tel = document.getElementById("phone").value;
+            var sujet = document.getElementById("subject").value;
+            var message = document.getElementById("message").value;
+
+            // 3. Préparer le texte final
+            var texteWhatsApp = "Bonjour Sourcing Maroc ! 👋\n\n" +
+                                "👤 Nom : " + nom + "\n" +
+                                "📞 Tél : " + tel + "\n" +
+                                "🏷️ Sujet : " + sujet + "\n\n" +
+                                "💬 Message :\n" + message;
+
+            // 4. Générer le lien avec ton numéro
+            var numeroWhatsApp = "212720303428";
+            var urlFinale = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(texteWhatsApp);
+            
+            // 5. Ouvrir l'application
+            window.open(urlFinale, "_blank");
+        }
+    </script>
+
+    <footer style="background-color: #0f172a; color: #94a3b8; padding: 40px 0; text-align: center; margin-top: 40px;">
+        <p>&copy; 2026 SOURCING MAROC. Fièrement créé et opéré à Fès.</p>
+    </footer>
+
+</body>
+</html>

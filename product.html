@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modèle Produit | SOURCING MAROC</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --primary-dark: #0f172a; --accent-gold: #b45309; --bg-light: #f8fafc; --text-main: #334155; --text-dark: #0f172a; --white: #ffffff; --border-color: #e2e8f0; --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); --transition: all 0.3s ease; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+        /* --- NAVBAR --- */
+        .announcement-bar { background-color: var(--primary-dark); color: var(--white); text-align: center; padding: 8px 0; font-size: 13px; font-weight: 500; }
+        navbar { background-color: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; display: block; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-dark); text-decoration: none; }
+        .logo span { color: var(--accent-gold); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold); }
+
+        /* --- FIL D'ARIANE --- */
+        .breadcrumb { padding: 20px 0; font-size: 14px; color: #64748b; }
+        .breadcrumb a { color: var(--text-dark); text-decoration: none; font-weight: 600; }
+
+        /* --- LAYOUT PRODUIT --- */
+        .product-layout { display: flex; gap: 60px; margin-bottom: 80px; background: var(--white); padding: 40px; border-radius: 12px; box-shadow: var(--shadow); }
+
+        /* --- GALERIE --- */
+        .product-gallery { flex: 1; width: 100%; max-width: 500px; }
+        .main-image { width: 100%; height: 500px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--border-color); }
+        .thumbnails { display: flex; gap: 15px; }
+        .thumb { width: 90px; height: 90px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
+        .thumb:hover { border-color: var(--accent-gold); }
+
+        /* --- INFOS --- */
+        .product-info { flex: 1; }
+        .product-brand { color: var(--accent-gold); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .product-title { font-size: 32px; color: var(--text-dark); margin-bottom: 15px; line-height: 1.2; }
+        .price-section { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+        .current-price { font-size: 28px; font-weight: 800; color: var(--primary-dark); }
+        .stock-badge { background-color: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+        .product-description { font-size: 16px; color: #475569; margin-bottom: 30px; line-height: 1.8; }
+        
+        .features-list { list-style: none; margin-bottom: 35px; }
+        .features-list li { margin-bottom: 10px; font-size: 15px; }
+        .features-list li::before { content: '✓ '; color: var(--accent-gold); font-weight: bold; }
+
+        /* --- ACTIONS --- */
+        .action-group { display: flex; gap: 15px; margin-bottom: 30px; align-items: stretch; }
+        
+        .quantity-selector { 
+            display: flex; 
+            align-items: center; 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px; 
+            overflow: hidden; 
+            background-color: var(--white); /* Force le fond blanc sur mobile */
+            flex-shrink: 0; /* Empêche le bouton vert d'écraser la case sur mobile */
+        }
+        
+        .quantity-btn { 
+            background: transparent; 
+            border: none; 
+            padding: 0 20px; 
+            cursor: pointer; 
+            font-size: 20px; 
+            font-weight: bold; 
+            color: var(--text-dark);
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .quantity-btn:hover { background: #f1f5f9; }
+        
+        .quantity-input { 
+            width: 40px; 
+            border: none; 
+            text-align: center; 
+            font-size: 16px; 
+            font-weight: 600; 
+            outline: none; 
+            background: transparent;
+            color: var(--text-dark);
+            -webkit-appearance: none; /* Efface le style gris par défaut des téléphones */
+            appearance: none;
+            margin: 0;
+        }
+        
+        .btn-whatsapp { 
+            flex-grow: 1; 
+            background-color: #25d366; 
+            color: var(--white); 
+            border: none; 
+            padding: 15px 20px; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: var(--transition); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-whatsapp:hover { background-color: #128c7e; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        🚀 LIVRAISON GRATUITE À VÉLO SUR FÈS | PAIEMENT À LA LIVRAISON
+    </div>
+
+    <navbar>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SOURCING<span>MAROC</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html" class="active">Boutique</a></li>
+                <li><a href="about.html">À Propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </navbar>
+
+    <div class="container breadcrumb">
+        <a href="index.html">Accueil</a> &gt; <a href="shop.html">Boutique</a> &gt; <span id="bread-nom">Casquette Retro New York</span>
+    </div>
+
+    <main class="container product-layout">
+        
+        <div class="product-gallery">
+            <img src="https://static.caphunters.lu/53887-large_default/casquette-plate-bleue-marine-et-blanche-ajustee-59fifty-day-low-profile-new-york-yankees-mlb-new-era.webp" alt="Produit" class="main-image" id="image-principale">
+            
+            <div class="thumbnails">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRShZoBRtjgiqSqDSyWOuGXgK23wTkkdEfaHw&s" class="thumb" onclick="changerImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=200&q=80" class="thumb" onclick="changerImage(this.src)">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzHKS0xjOCFUhSH4yTHDdkFd8Mc7HsNXoq_g&s" class="thumb" onclick="changerImage(this.src)">
+            </div>
+        </div>
+
+        <div class="product-info">
+            <div class="product-brand">Exclusivité</div>
+            
+            <h1 class="product-title" id="nom-produit">Casquette Retro New York</h1>
+            <div class="price-section">
+                <span class="current-price"><span id="prix-produit">120</span> DH</span>
+                <span class="stock-badge">✓ En stock à Fès</span>
+            </div>
+
+            <p class="product-description">
+                Description de ton produit ici. Idéal pour l'été, très confortable et stylé. Remplace ce texte par les détails de l'article que tu vends.
+            </p>
+
+            <ul class="features-list">
+                <li>Caractéristique 1 (ex: Taille ajustable)</li>
+                <li>Caractéristique 2 (ex: Qualité Premium)</li>
+                <li>Caractéristique 3 (ex: Design exclusif)</li>
+            </ul>
+
+            <div class="action-group">
+                <div class="quantity-selector">
+                    <button type="button" class="quantity-btn" onclick="modifierQuantite(-1)">-</button>
+                    <input type="number" id="quantite" class="quantity-input" value="1" min="1" readonly>
+                    <button type="button" class="quantity-btn" onclick="modifierQuantite(1)">+</button>
+                </div>
+                
+                <button type="button" class="btn-whatsapp" onclick="commanderViaWhatsApp()">
+                    💬 Commander sur WhatsApp
+                </button>
+            </div>
+
+            <div class="delivery-perks">
+                <div class="perk">🚴‍♂️ Livraison Express Gratuite (Fès)</div>
+                <div class="perk">💵 Paiement à la réception</div>
+                <div class="perk">🔍 Vérification avant paiement</div>
+                <div class="perk">⭐ Qualité 100% Garantie</div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer style="background-color: #0f172a; color: #94a3b8; padding: 40px 0; text-align: center;">
+        <p>&copy; 2026 SOURCING MAROC. Fièrement créé et opéré à Fès.</p>
+    </footer>
+
+    <script>
+        // 1. Fonction pour changer l'image principale en cliquant sur les petites
+        function changerImage(sourceImage) {
+            document.getElementById('image-principale').src = sourceImage;
+        }
+
+        // 2. Fonction pour le bouton + et - de la quantité
+        function modifierQuantite(changement) {
+            var champQuantite = document.getElementById('quantite');
+            var nouvelleQuantite = parseInt(champQuantite.value) + changement;
+            
+            // Empêcher la quantité de descendre en dessous de 1
+            if(nouvelleQuantite >= 1) {
+                champQuantite.value = nouvelleQuantite;
+            }
+        }
+
+        // 3. Fonction pour générer le message WhatsApp parfait
+        function commanderViaWhatsApp() {
+            var titre = document.getElementById('nom-produit').innerText;
+            var prixUnitaire = parseInt(document.getElementById('prix-produit').innerText);
+            var quantite = parseInt(document.getElementById('quantite').value);
+            
+            var total = prixUnitaire * quantite;
+
+            var message = "Bonjour Sourcing Maroc ! 👋\n\n" +
+                          "Je souhaite commander :\n" +
+                          "🛍️ Produit : " + titre + "\n" +
+                          "🔢 Quantité : " + quantite + "\n" +
+                          "💰 Prix Total : " + total + " DH\n\n" +
+                          "Est-ce possible d'être livré à Fès aujourd'hui ?";
+
+            var numeroWhatsApp = "212720303428";
+            var urlFinale = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
+            
+            window.open(urlFinale, "_blank");
+        }
+    </script>
+
+</body>
+</html>

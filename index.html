@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOURCING MAROC | Collection Premium</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --primary-dark: #0f172a; --accent-gold: #b45309; --accent-gold-hover: #92400e; --bg-light: #f8fafc; --text-main: #334155; --text-dark: #0f172a; --white: #ffffff; --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05); --transition: all 0.3s ease; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+        /* --- TOP ANNOUNCEMENT BAR --- */
+        .announcement-bar { background-color: var(--primary-dark); color: var(--white); text-align: center; padding: 8px 0; font-size: 13px; font-weight: 500; letter-spacing: 1px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+
+        /* --- NAVBAR & MENU HAMBURGER --- */
+        navbar { background-color: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; display: block; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; position: relative; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-dark); letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+        .logo span { color: var(--accent-gold); }
+
+        /* NOUVEAU : Le bouton Hamburger (caché sur grand écran) */
+        .hamburger { display: none; font-size: 28px; background: none; border: none; color: var(--primary-dark); cursor: pointer; }
+
+        .nav-menu { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold); }
+
+        .nav-actions .btn-contact-nav { background: transparent; border: 2px solid var(--primary-dark); color: var(--primary-dark); padding: 8px 18px; border-radius: 4px; font-weight: 600; text-decoration: none; font-size: 14px; transition: var(--transition); }
+        .nav-actions .btn-contact-nav:hover { background-color: var(--primary-dark); color: var(--white); }
+
+        /* --- HERO SECTION --- */
+        .hero { background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover; color: var(--white); padding: 140px 0; text-align: center; }
+        .hero-content h2 { font-size: 46px; font-weight: 800; margin-bottom: 20px; letter-spacing: 1px; line-height: 1.2; }
+        .hero-content p { font-size: 18px; color: #cbd5e1; max-width: 600px; margin: 0 auto 35px auto; }
+        .hero-btns { display: flex; justify-content: center; gap: 15px; }
+        .btn-primary { background-color: var(--accent-gold); color: var(--white); padding: 14px 30px; border-radius: 4px; text-decoration: none; font-weight: 600; transition: var(--transition); box-shadow: 0 4px 6px -1px rgba(180, 83, 9, 0.4); }
+        .btn-primary:hover { background-color: var(--accent-gold-hover); transform: translateY(-2px); }
+        .btn-secondary { background-color: transparent; color: var(--white); border: 2px solid var(--white); padding: 12px 28px; border-radius: 4px; text-decoration: none; font-weight: 600; transition: var(--transition); }
+        .btn-secondary:hover { background-color: var(--white); color: var(--primary-dark); }
+
+        /* --- SECTIONS --- */
+        .features { background-color: var(--white); padding: 40px 0; box-shadow: var(--shadow); margin-bottom: 60px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; text-align: center; }
+        .feature-card { padding: 20px; }
+        .feature-card .icon { font-size: 32px; margin-bottom: 10px; }
+        .feature-card h4 { font-size: 16px; color: var(--text-dark); margin-bottom: 5px; font-weight: 700; }
+        .feature-card p { font-size: 14px; color: #64748b; }
+
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 30px; color: var(--text-dark); position: relative; display: inline-block; padding-bottom: 10px; }
+        .section-title h2::after { content: ''; width: 60px; height: 3px; background-color: var(--accent-gold); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 80px; }
+        .category-card { position: relative; border-radius: 8px; overflow: hidden; height: 250px; box-shadow: var(--shadow); transition: var(--transition); }
+        .category-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .category-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.2)); display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; color: var(--white); }
+        .category-overlay h3 { font-size: 22px; margin-bottom: 5px; }
+        .category-overlay p { font-size: 14px; color: #cbd5e1; margin-bottom: 15px; }
+        .category-overlay .link { font-size: 14px; font-weight: 600; color: var(--white); text-decoration: none; }
+        .category-card:hover img { transform: scale(1.05); }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-bottom: 80px; }
+        .product-card { background-color: var(--white); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); position: relative; transition: var(--transition); border: 1px solid #e2e8f0; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .badge { position: absolute; top: 15px; left: 15px; background-color: var(--accent-gold); color: var(--white); padding: 4px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 4px; }
+        .product-img-wrapper { height: 280px; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .product-info { padding: 20px; }
+        .product-category { font-size: 12px; text-transform: uppercase; color: #64748b; font-weight: 600; margin-bottom: 5px; }
+        .product-title { font-size: 16px; color: var(--text-dark); margin-bottom: 10px; font-weight: 700; }
+        .product-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .price { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+        .old-price { font-size: 14px; text-decoration: line-through; color: #94a3b8; margin-left: 8px; }
+        .btn-whatsapp-order { display: block; text-align: center; background-color: #25d366; color: var(--white); text-decoration: none; padding: 10px; border-radius: 6px; font-weight: 600; font-size: 14px; transition: var(--transition); }
+        .btn-whatsapp-order:hover { background-color: #128c7e; }
+
+        footer { background-color: var(--primary-dark); color: #94a3b8; padding: 60px 0 30px 0; font-size: 14px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--white); font-size: 16px; margin-bottom: 20px; font-weight: 700; text-transform: uppercase; }
+        .footer-col p { line-height: 1.8; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #94a3b8; text-decoration: none; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--white); padding-left: 5px; }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 30px; text-align: center; font-size: 13px; }
+
+        /* --- ADAPTATION POUR ÉCRANS MOYENS ET TÉLÉPHONES --- */
+        @media (max-width: 900px) {
+            .hero-content h2 { font-size: 32px; }
+            .hero-content p { font-size: 15px; }
+            
+            /* Apparition du bouton Hamburger */
+            .hamburger { display: block; }
+            
+            /* Le menu devient un tiroir caché */
+            .nav-menu {
+                display: none; /* Caché par défaut */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px 0;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                gap: 20px;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            /* La classe 'active' l'affichera quand on cliquera */
+            .nav-menu.active { display: flex; }
+            
+            .nav-links { flex-direction: column; gap: 15px; text-align: center; }
+            .nav-actions { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">🚀 LIVRAISON GRATUITE À VÉLO SUR FÈS | PAIEMENT À LA LIVRAISON</div>
+
+    <navbar>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SOURCING<span>MAROC</span></a>
+            
+            <button class="hamburger" id="hamburger-btn">
+                &#9776;
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="shop.html">Boutique</a></li>
+                    <li><a href="about.html">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn-contact-nav">Des questions ?</a>
+                </div>
+            </div>
+        </div>
+    </navbar>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Élevez Votre Style Cet Été</h2>
+            <p>Découvrez notre collection exclusive de casquettes premium, lunettes de soleil haute protection et accessoires tech soigneusement sourcés.</p>
+            <div class="hero-btns">
+                <a href="shop.html" class="btn-primary">Voir la Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container features-grid">
+            <div class="feature-card"><div class="icon">🚴‍♂️</div><h4>Livraison Verte &amp; Express</h4><p>Livré chez vous gratuitement à vélo partout à Fès en moins de 24H.</p></div>
+            <div class="feature-card"><div class="icon">💵</div><h4>Paiement à la Livraison</h4><p>Pas besoin de carte bancaire. Vous inspectez le produit et vous payez en espèces.</p></div>
+            <div class="feature-card"><div class="icon">✨</div><h4>Qualité Sourcing Certifiée</h4><p>Chaque casquette et paire de lunettes est vérifiée avant envoi.</p></div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title"><h2>Nos Univers</h2></div>
+        <div class="categories-grid">
+            <div class="category-card"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=500&q=80" alt="Casquettes"><div class="category-overlay"><h3>Casquettes Premium</h3><p>Streetwear, Vintage &amp; Classique</p><a href="shop.html?cat=casquettes" class="link">Découvrir →</a></div></div>
+            <div class="category-card"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=80" alt="Lunettes"><div class="category-overlay"><h3>Lunettes de Soleil</h3><p>Protection UV400 &amp; Design Tendance</p><a href="shop.html?cat=lunettes" class="link">Découvrir →</a></div></div>
+            <div class="category-card"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80" alt="Tech"><div class="category-overlay"><h3>Audio &amp; Accessoires</h3><p>AirPods, Écouteurs &amp; Gadgets</p><a href="shop.html?cat=audio" class="link">Découvrir →</a></div></div>
+        </div>
+    </section>
+
+    <section class="container" id="nouveautes">
+        <div class="section-title"><h2>Les Best-Sellers du Moment</h2></div>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <span class="badge">Top Vente</span>
+                <a href="product.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="product-img-wrapper"><img src="https://images.unsplash.com/photo-1534215754734-18e55d13ce35?auto=format&fit=crop&w=400&q=80" alt="Casquette Vintage NY"></div>
+                </a>
+                <div class="product-info">
+                    <div class="product-category">Casquettes</div>
+                    <a href="product.html" style="text-decoration: none; color: inherit;"><h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Casquette Retro New York</h3></a>
+                    <div class="product-price-row"><div class="price">120 DH <span class="old-price">180 DH</span></div></div>
+                    <a href="https://wa.me/212720303428?text=Bonjour,%20je%20souhaite%20commander%20la%20Casquette%20Retro%20New%20York%20(120%20DH)" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="badge">Nouveau</span>
+                <a href="lunettes.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="product-img-wrapper"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=400&q=80" alt="Lunettes Aviator"></div>
+                </a>
+                <div class="product-info">
+                    <div class="product-category">Lunettes</div>
+                    <a href="lunettes.html" style="text-decoration: none; color: inherit;"><h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Lunettes de Soleil Aviator Luxury</h3></a>
+                    <div class="product-price-row"><div class="price">150 DH <span class="old-price">220 DH</span></div></div>
+                    <a href="https://wa.me/212720303428?text=Bonjour,%20je%20souhaite%20commander%20les%20Lunettes%20Aviator%20(150%20DH)" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <a href="product1.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="product-img-wrapper"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=400&q=80" alt="Casquette Beige"></div>
+                </a>
+                <div class="product-info">
+                    <div class="product-category">Casquettes</div>
+                    <a href="product1.html" style="text-decoration: none; color: inherit;"><h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Casquette Classic Beige</h3></a>
+                    <div class="product-price-row"><div class="price">90 DH</div></div>
+                    <a href="https://wa.me/212720303428?text=Bonjour,%20je%20souhaite%20commander%20la%20Casquette%20Beige%20(90%20DH)" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="badge">Offre Été</span>
+                <a href="ecouteurs.html" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="product-img-wrapper"><img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&w=400&q=80" alt="Écouteurs Pro"></div>
+                </a>
+                <div class="product-info">
+                    <div class="product-category">Audio</div>
+                    <a href="ecouteurs.html" style="text-decoration: none; color: inherit;"><h3 class="product-title" style="transition: color 0.3s;" onmouseover="this.style.color='#b45309'" onmouseout="this.style.color='#0f172a'">Écouteurs Sans Fil Pro</h3></a>
+                    <div class="product-price-row"><div class="price">199 DH <span class="old-price">299 DH</span></div></div>
+                    <a href="https://wa.me/212720303428?text=Bonjour,%20je%20souhaite%20commander%20les%20Ecouteurs%20Sans%20Fil%20(199%20DH)" class="btn-whatsapp-order" target="_blank">Commander via WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col"><h4>SOURCING MAROC</h4><p>La boutique de référence pour vos accessoires d'été à Fès.</p></div>
+            <div class="footer-col"><h4>Liens utiles</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="shop.html">Boutique</a></li><li><a href="about.html">À Propos</a></li></ul></div>
+            <div class="footer-col"><h4>Contact Express</h4><p>📍 Fès, Maroc</p><p>💬 WhatsApp: +212 7 20 30 34 28</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 SOURCING MAROC. Commandez en ligne, nous livrons à vélo !</p></div>
+    </footer>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            // Ajoute ou enlève la classe 'active' pour dérouler le menu
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

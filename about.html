@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos | SOURCING MAROC</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-dark: #0f172a;
+            --accent-gold: #b45309;
+            --bg-light: #f8fafc;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+        /* --- NAVBAR --- */
+        .announcement-bar { background-color: var(--primary-dark); color: var(--white); text-align: center; padding: 8px 0; font-size: 13px; font-weight: 500; }
+        navbar { background-color: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; display: block; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-dark); text-decoration: none; }
+        .logo span { color: var(--accent-gold); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold); }
+
+        /* --- HEADER ABOUT --- */
+        .about-header {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1539683255143-73a6b838b106?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .about-header h1 { font-size: 42px; font-weight: 800; margin-bottom: 15px; }
+        .about-header p { font-size: 18px; color: #cbd5e1; max-width: 600px; margin: 0 auto; }
+
+        /* --- CONTENT SECTION --- */
+        .about-content {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .about-text { flex: 1; }
+        .about-text h2 { color: var(--text-dark); font-size: 32px; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .about-text h2::after { content: ''; width: 60px; height: 3px; background-color: var(--accent-gold); position: absolute; bottom: 0; left: 0; }
+        .about-text p { font-size: 16px; margin-bottom: 20px; line-height: 1.8; color: #475569; }
+        
+        .about-image { flex: 1; }
+        .about-image img { width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow); }
+
+        /* --- VALUES SECTION --- */
+        .values-section { margin-bottom: 80px; text-align: center; }
+        .values-section h2 { font-size: 30px; color: var(--text-dark); margin-bottom: 40px; }
+        
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .value-card { background: var(--white); padding: 40px 30px; border-radius: 8px; box-shadow: var(--shadow); border: 1px solid var(--border-color); transition: var(--transition); }
+        .value-card:hover { transform: translateY(-5px); }
+        .value-icon { font-size: 40px; margin-bottom: 20px; }
+        .value-card h3 { color: var(--text-dark); font-size: 20px; margin-bottom: 15px; }
+        .value-card p { color: #64748b; font-size: 15px; }
+
+        @media (max-width: 900px) {
+            .about-content { flex-direction: column; padding: 20px; }
+            .nav-links { display: none; }
+            .about-header { padding: 60px 20px; }
+            .about-header h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        🚀 LIVRAISON GRATUITE À VÉLO SUR FÈS | PAIEMENT À LA LIVRAISON
+    </div>
+
+    <navbar>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SOURCING<span>MAROC</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Boutique</a></li>
+                <li><a href="about.html" class="active">À Propos</a></li>
+            </ul>
+        </div>
+    </navbar>
+
+    <header class="about-header">
+        <div class="container">
+            <h1>Notre Histoire</h1>
+            <p>Plus qu'une simple boutique, une nouvelle façon de consommer à Fès.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section Histoire -->
+        <section class="about-content">
+            <div class="about-text">
+                <h2>Qui sommes-nous ?</h2>
+                <p>Né au cœur de Fès, <strong>SOURCING MAROC</strong> est le fruit d'une passion pour le style, la technologie et l'entrepreneuriat local. Nous avons remarqué qu'il était parfois difficile de trouver des accessoires de mode (casquettes, lunettes) et des produits tech de qualité, livrés rapidement et sans frais de port exorbitants.</p>
+                <p>C'est ainsi qu'est née notre initiative : proposer une sélection premium de produits, tout en réinventant la logistique locale. Nous avons fait le choix audacieux d'une <strong>livraison 100% à vélo</strong>. C'est rapide, c'est gratuit pour nos clients de Fès, et c'est totalement respectueux de notre magnifique ville.</p>
+                <p>Notre engagement est simple : vous apporter le meilleur du sourcing directement entre vos mains, avec le sourire et le dynamisme de la jeunesse fassie.</p>
+            </div>
+            <div class="about-image">
+                <!-- Image d'illustration (vélo en ville ou jeune entrepreneur) -->
+                <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=80" alt="L'esprit Sourcing Maroc">
+            </div>
+        </section>
+
+        <!-- Section Valeurs -->
+        <section class="values-section">
+            <h2>Nos Valeurs Fondamentales</h2>
+            <div class="values-grid">
+                
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Sourcing Exigeant</h3>
+                    <p>Chaque casquette, chaque paire de lunettes et chaque écouteur est sélectionné avec soin. Nous ne proposons que des produits que nous aimerions porter nous-mêmes.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🚴‍♂️</div>
+                    <h3>Logistique Verte</h3>
+                    <p>Fini les longs délais et la pollution des camions de livraison. En pédalant à travers les quartiers de Fès, nous vous garantissons une livraison express et écologique.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Proximité & Confiance</h3>
+                    <p>Pas de paiement en ligne risqué. Vous commandez via WhatsApp, nous nous déplaçons, vous vérifiez votre produit, et vous payez en espèces. La confiance avant tout.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer style="background-color: #0f172a; color: #94a3b8; padding: 40px 0; text-align: center; margin-top: 40px;">
+        <p>&copy; 2026 SOURCING MAROC. Fièrement créé et opéré à Fès.</p>
+    </footer>
+
+</body>
+</html>
